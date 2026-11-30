@@ -93,3 +93,17 @@ No follow-up checkpoints are saved; the exact configuration, source, environment
 3. Use a fresh benchmark to validate hypotheses suggested by the completed task-group ablations.
 4. Test low-rank adaptation of shared representations on new functions.
 5. Introduce a separate controlled shift-validation suite for robust model selection.
+
+## Confirmation with matched dense compute
+
+A protocol fixed before evaluation repeats the sample-size experiment on fresh
+synthetic draws across ten paired seeds, matching aggregate training and
+validation matrix multiply-accumulates as well as approximate parameter
+counts. For IID evaluation the shared model again loses at 256 windows and
+wins at 4,096, although the task-level results are mixed and matched operations
+do not imply matched wall-clock time. See the [confirmation report](compute_confirmation/REPORT.md)
+and [protocol](COMPUTE_MATCHED_PLAN.md).
+
+```sh
+OPENBLAS_NUM_THREADS=1 python confirm_compute.py --output compute_confirmation_rerun
+```

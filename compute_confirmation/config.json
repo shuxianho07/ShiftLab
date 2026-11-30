@@ -1,0 +1,46 @@
+{
+  "sizes": [
+    256,
+    1024,
+    4096
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "validation": 1024,
+  "test": 2048,
+  "width": 16,
+  "hidden": 64,
+  "batch": 128,
+  "checks": 24,
+  "shared_steps": 1200,
+  "namespace": [
+    20261130,
+    513819
+  ],
+  "specialist_width_and_steps": {
+    "matched_compute": [
+      14,
+      1305
+    ],
+    "wide_compute": [
+      64,
+      213
+    ],
+    "matched_equal_steps": [
+      14,
+      1200
+    ]
+  },
+  "source_protocol_commit": "445a9ad",
+  "smoke": false
+}

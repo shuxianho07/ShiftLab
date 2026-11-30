@@ -49,7 +49,11 @@ class MLP:
         dh = (g @ c.T) * (1 - h * h)
         return np.mean(error**2), [x.T @ dh, dh.sum(0), h.T @ g, g.sum(0)]
 
-    def fit(self, x, y, steps, batch, seed, validation=None):
+    def fit(self, x, y, steps, batch, seed, validation=None, *, validation_steps=None):
+        if validation_steps is not None:
+            validation_steps = frozenset(validation_steps)
+            if not validation_steps or min(validation_steps) < 1 or max(validation_steps) > steps:
+                raise ValueError("validation_steps must be nonempty and within the training budget")
         rng = np.random.default_rng(seed)
         m, v = [np.zeros_like(p) for p in self.p], [np.zeros_like(p) for p in self.p]
         best_loss = float('inf')
@@ -63,7 +67,8 @@ class MLP:
                 m[j] = .9 * m[j] + .1 * g
                 v[j] = .999 * v[j] + .001 * g * g
                 self.p[j] -= .003 * (m[j] / (1 - .9**step)) / (np.sqrt(v[j] / (1 - .999**step)) + 1e-8)
-            if validation is not None and (step % 50 == 0 or step == steps):
+            validate = (step % 50 == 0 or step == steps) if validation_steps is None else step in validation_steps
+            if validation is not None and validate:
                 vx, vy = validation
                 loss = float(np.mean((self.predict(vx) - vy)**2))
                 self.history.append(dict(step=step, validation_mse=loss))

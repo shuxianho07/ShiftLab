@@ -6,6 +6,8 @@ ShiftLab is a standalone machine-learning research prototype. It asks whether a 
 
 The project demonstrates dataset generation, neural training, controlled evaluation, baseline construction, checkpointing, and inference. It is designed to support original follow-up experiments rather than to reproduce a particular lab's project.
 
+The [task transfer study](studies/transfer/README.md) tests negative transfer, misspecified trend heads, validation routing and the cost of early model selection on paired synthetic data.
+
 ## Research design
 
 Six reference functions operate on synthetic 16-element return windows: mean, population standard deviation, maximum drawdown, linear trend slope, positive-value fraction, and average loss over the lowest floor(20%) observations. The last quantity is a finite-window tail statistic, not a calibrated estimate of population expected shortfall. Drawdown compounds returns scaled by 0.05, including initial capital in the high-water mark. Labels are computed exactly; there are no LLM-generated labels or external market data.
